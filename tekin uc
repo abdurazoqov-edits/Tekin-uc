@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tekin UC Ruletka</title>
+<style>
+body {
+  margin: 0; 
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle, #0b0c10, #1f2833);
+  color: #fff;
+  text-align: center;
+}
+h1 { color: #66fcf1; margin-top: 20px; }
+#wheel {
+  width: 280px; height: 280px;
+  border-radius: 50%;
+  border: 8px solid #66fcf1;
+  margin: 40px auto;
+  position: relative;
+  overflow: hidden;
+  transition: transform 4s cubic-bezier(0.33, 1, 0.68, 1);
+}
+.segment {
+  position: absolute;
+  width: 50%; height: 50%;
+  background: #45a29e;
+  transform-origin: 100% 100%;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+.segment:nth-child(1){transform: rotate(0deg);background:#45a29e;}
+.segment:nth-child(2){transform: rotate(60deg);background:#1f9c73;}
+.segment:nth-child(3){transform: rotate(120deg);background:#9c1f8c;}
+.segment:nth-child(4){transform: rotate(180deg);background:#ffb703;}
+.segment:nth-child(5){transform: rotate(240deg);background:#219ebc;}
+.segment:nth-child(6){transform: rotate(300deg);background:#8ecae6;}
+#spinBtn {
+  background: #66fcf1; color: #0b0c10;
+  font-size: 18px; font-weight: bold;
+  border: none; padding: 12px 30px;
+  border-radius: 30px; cursor: pointer;
+  transition: 0.3s;
+}
+#spinBtn:hover { background: #45a29e; color: #fff; }
+#result { font-size: 22px; margin-top: 20px; color: #ffcc00; }
+input {
+  margin-top: 15px; padding: 10px;
+  border-radius: 8px; border: none;
+  width: 200px; text-align: center;
+}
+.notice {
+  margin-top: 25px;
+  font-size: 14px;
+  color: #bbb;
+}
+</style>
+</head>
+<body>
+  <h1>🎮 Tekin UC Ruletka 🎡</h1>
+  <div id="wheel">
+    <div class="segment"></div>
+    <div class="segment"></div>
+    <div class="segment"></div>
+    <div class="segment"></div>
+    <div class="segment"></div>
+    <div class="segment"></div>
+  </div>
+  <button id="spinBtn">SPIN</button>
+  <div id="result"></div>
+
+  <div style="margin-top:25px;">
+    <label>🔹 PUBG ID ingizni kiriting:</label><br>
+    <input type="text" id="pubgid" placeholder="Masalan: 526486273">
+  </div>
+
+  <p class="notice">⚠️ Pul kiritishingiz shart emas.</p>
+
+<script>
+const wheel = document.getElementById('wheel');
+const result = document.getElementById('result');
+const spinBtn = document.getElementById('spinBtn');
+let deg = 0;
+const values = ["60 UC", "120 UC", "300 UC", "660 UC", "180 UC", "30 UC"];
+
+spinBtn.addEventListener('click', () => {
+  spinBtn.disabled = true;
+  const rand = Math.floor(2000 + Math.random() * 2000);
+  deg += rand;
+  wheel.style.transform = `rotate(${deg}deg)`;
+  setTimeout(() => {
+    const actualDeg = deg % 360;
+    const index = Math.floor((360 - actualDeg) / 60) % 6;
+    result.innerHTML = `🎉 Tabriklaymiz! Siz ${values[index]} yutdingiz!`;
+    spinBtn.disabled = false;
+  }, 4000);
+});
+</script>
+</body>
+</html>
